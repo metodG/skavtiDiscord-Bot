@@ -1,0 +1,13 @@
+services:
+  nudger:
+    build: .
+    image: nudger-bot:latest
+    restart: unless-stopped
+    env_file:
+      - .env          # tukaj bo tvoj token in urnik
+    environment:
+      # defaulti, če v .env ni nastavljenih
+      NUDGE_DAILY_HOUR: ${NUDGE_DAILY_HOUR:-16}
+      NUDGE_DAILY_MINUTE: ${NUDGE_DAILY_MINUTE:-0}
+      NUDGE_TIMEZONE: ${NUDGE_TIMEZONE:-Europe/Ljubljana}
+      TZ: ${NUDGE_TIMEZONE:-Europe/Ljubljana}   # sistemski TZ v kontejnerju
